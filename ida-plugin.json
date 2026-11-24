@@ -5,8 +5,10 @@
     "name": "ida2pdb",
     "version": "1.0.0",
     "entryPoint": "ida2pdb",
-    "idaVersions": [">=9.4"],
+	 "idaVersions": ">=9.4",
     "platforms": ["windows-x86_64"],
+	 "license": "MIT and Apache 2.0",
+	 "logoPath": "res/ida2pdb.png",
     "description": "Exports IDA function names, code labels, and data symbols to a Windows PDB for use with debuggers.",
     "categories": [
       "debugging-and-tracing",
