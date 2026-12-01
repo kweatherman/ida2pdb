@@ -3,7 +3,7 @@
     "IDAMetadataDescriptorVersion":  1,
     "plugin":  {
                    "name":  "ida2pdb",
-                   "version":  "1.0.1",
+                   "version":  "1.0.2",
                    "entryPoint":  "ida2pdb",
                    "idaVersions":  "\u003e=9.4",
                    "platforms":  [
