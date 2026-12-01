@@ -153,7 +153,10 @@ try {
     $SourceHash = (Get-FileHash -LiteralPath $SourceDll -Algorithm SHA256).Hash
     $CopiedHash = (Get-FileHash -LiteralPath (Join-Path $StagedPackage 'ida2pdb.dll') -Algorithm SHA256).Hash
     if ($SourceHash -ne $CopiedHash) { throw 'The packaged DLL does not match the Release build.' }
-    Compress-Archive -LiteralPath $StagedPackage -DestinationPath $StagedArchive -CompressionLevel Optimal
+    & "$env:SystemRoot\System32\tar.exe" -caf $StagedArchive -C $WorkDirectory $PackageName
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to create ZIP archive (tar exit code $LASTEXITCODE)."
+    }
 
     # Retain the previous same-version directory if moving the replacement fails.
     $BackupDirectory = Join-Path $WorkDirectory 'previous-package'
